@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Summary</title>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Order Summary</h2>
+
+  <p><strong>Name:</strong> <span id="name"></span></p>
+  <p><strong>Product:</strong> <span id="product"></span></p>
+  <p><strong>Quantity:</strong> <span id="quantity"></span></p>
+  <p><strong>Total Amount:</strong> ₱<span id="total"></span></p>
+  <p><strong>Pickup Method:</strong> <span id="pickup"></span></p>
+  <p id="addressRow"><strong>Address:</strong> <span id="address"></span></p>
+
+  <p><em>Thank you for your order!</em></p>
+</div>
+
+<script>
+
+  // GET COOKIE
+  function getCookie(name) {
+    let fullName = name + "=";
+    let cookies = document.cookie.split("; ");
+    for (let i = 0; i < cookies.length; i++) {
+      let c = cookies[i];
+      if (c.indexOf(fullName) == 0) {
+        return decodeURIComponent(c.substring(fullName.length));
+      }
+    }
+    return "";
+  }
+
+  // LOAD DATA
+  let name = getCookie("customerName");
+  let variant = localStorage.getItem("variant");
+  let quantity = localStorage.getItem("quantity");
+  let pickup = localStorage.getItem("pickup");
+  let address = localStorage.getItem("address");
+
+  // DISPLAY
+  document.getElementById("name").innerText = name;
+
+  // Convert price to readable product name
+  let productName = "";
+  if (variant == "280") productName = "Blockage Detector (PHP 280)";
+  else if (variant == "450") productName = "Blockage Detector Pro (PHP 450)";
+
+  document.getElementById("product").innerText = productName;
+  document.getElementById("quantity").innerText = quantity;
+
+  let total = variant * quantity;
+  document.getElementById("total").innerText = total;
+
+  document.getElementById("pickup").innerText = pickup;
+
+  if (pickup === "Delivery") {
+    document.getElementById("address").innerText = address;
+  } else {
+    document.getElementById("addressRow").style.display = "none";
+  }
+
+</script>
+
+</body>
+</html>
